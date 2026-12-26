@@ -1,0 +1,193 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #090909;
+    --surface: #151515;
+    --accent: #d9f99d;
+    --text: #ffffff;
+    --secondary: #888888;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main {
+    width: 90%;
+    max-width: 750px;
+    text-align: center;
+    padding: 30px 0;
+}
+
+h1 {
+    font-size: 32px;
+    letter-spacing: 10px;
+    margin-bottom: 15px;
+}
+
+p {
+    color: var(--secondary);
+    margin: 15px 0;
+}
+
+.timer-container {
+    margin-top: 40px;
+}
+
+.modes,
+.controls,
+.extras {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid #333333;
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #292929;
+    transform: translateY(-2px);
+}
+
+button.active {
+    background: var(--accent);
+    color: #111111;
+}
+
+#mode {
+    margin-top: 40px;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+#clock {
+    font-size: clamp(70px, 17vw, 150px);
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -5px;
+    margin: 20px 0;
+}
+
+progress {
+    width: 85%;
+    height: 8px;
+    accent-color: var(--accent);
+    margin-bottom: 30px;
+}
+
+#start {
+    background: var(--accent);
+    color: #111111;
+    min-width: 150px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#reset {
+    min-width: 100px;
+}
+
+#count {
+    margin: 25px 0;
+}
+
+.extras button {
+    font-size: 13px;
+}
+
+#status {
+    min-height: 40px;
+    font-size: 13px;
+}
+
+details {
+    margin-top: 25px;
+    padding: 20px;
+    border: 1px solid #252525;
+    border-radius: 12px;
+}
+
+summary {
+    cursor: pointer;
+}
+
+.settings {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+input[type="number"] {
+    width: 75px;
+    padding: 10px;
+    margin-left: 10px;
+    background: #202020;
+    color: white;
+    border: 1px solid #444444;
+    border-radius: 8px;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--accent);
+}
+
+footer {
+    margin-top: 30px;
+    font-size: 12px;
+}
+
+/* TV Casting Mode */
+
+body.cast main {
+    max-width: none;
+    width: 95%;
+}
+
+body.cast #clock {
+    font-size: clamp(80px, 24vw, 300px);
+}
+
+body.cast .extras,
+body.cast .modes,
+body.cast details,
+body.cast footer {
+    display: none;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+    button {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    #clock {
+        letter-spacing: -3px;
+    }
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A minimalist Pomodoro focus timer" />
+    <title>FOCUS | Pomodoro Timer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <main>
+      <header>
+        <h1>FOCUS.</h1>
+        <p>Stay focused. Make progress.</p>
+      </header>
+
+      <section class="timer-container">
+        <div class="modes">
+          <button class="active" data-mode="0">Pomodoro</button>
+          <button data-mode="1">Short Break</button>
+          <button data-mode="2">Long Break</button>
+        </div>
+
+        <p id="mode">TIME TO FOCUS</p>
+
+        <div id="clock" role="timer">25:00</div>
+
+        <progress id="progress" max="1" value="0"></progress>
+
+        <div class="controls">
+          <button id="start">Start</button>
+          <button id="reset">Reset</button>
+        </div>
+
+        <p id="count">0 focus sessions completed</p>
+
+        <div class="extras">
+          <button id="notify">Enable Notifications</button>
+          <button id="screen">Full Screen</button>
+          <button id="cast">Cast Display</button>
+          <button id="pip">Floating Timer</button>
+        </div>
+
+        <p id="status" role="status">Ready when you are.</p>
+      </section>
+
+      <details>
+        <summary>Timer Settings</summary>
+
+        <div class="settings">
+          <label>
+            Focus Time
+            <input type="number" id="d0" value="25" min="1" max="180" />
+          </label>
+
+          <label>
+            Short Break
+            <input type="number" id="d1" value="5" min="1" max="180" />
+          </label>
+
+          <label>
+            Long Break
+            <input type="number" id="d2" value="15" min="1" max="180" />
+          </label>
+
+          <label>
+            <input type="checkbox" id="auto" />
+            Auto-start next session
+          </label>
+        </div>
+      </details>
+
+      <footer>
+        <p>One session at a time.</p>
+      </footer>
+    </main>
+  </body>
+</html>
